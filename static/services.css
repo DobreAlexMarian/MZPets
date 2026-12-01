@@ -1,0 +1,50 @@
+/* ============================================================
+   MZPets – Services Page Styles
+   ============================================================ */
+
+.service-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 36px 28px;
+    text-align: center;
+    transition: var(--transition);
+}
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+}
+.service-icon {
+    width: 64px; height: 64px;
+    background: var(--orange-pale);
+    color: var(--orange);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.6rem;
+}
+.service-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--gray-dark);
+}
+.service-card p {
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+/* ---------- CTA Banner ---------- */
+.cta-banner {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-light) 100%);
+    color: var(--white);
+    text-align: center;
+    padding: 60px 40px;
+    border-radius: var(--radius);
+    margin: 0 auto 60px;
+    max-width: 1120px;
+}
+.cta-banner h2 { font-size: 2rem; font-weight: 800; margin-bottom: 12px; }
+.cta-banner p { opacity: 0.9; margin-bottom: 24px; font-size: 1.05rem; }

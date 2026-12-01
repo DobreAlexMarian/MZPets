@@ -1,4 +1,8 @@
-/* Base stylesheet – contains global variables, resets, navbar, footer, and common components */
+/* ============================================================
+   MZPets – Base Styles (Palette, Reset, Navbar, Buttons, Sections, Footer)
+   ============================================================ */
+
+/* ---------- Palette ---------- */
 :root {
     --orange-dark:  #D35400;
     --orange:       #E67E22;
@@ -15,6 +19,7 @@
     --transition:   all 0.3s ease;
 }
 
+/* ---------- Reset ---------- */
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body {
@@ -27,18 +32,166 @@ a { text-decoration:none; color:inherit; }
 ul { list-style:none; }
 img { max-width:100%; display:block; }
 
-/* Navbar */
-.navbar { position:sticky; top:0; z-index:1000; background: var(--white); box-shadow:0 2px 12px rgba(0,0,0,0.06); padding:0 40px; display:flex; align-items:center; justify-content:space-between; height:70px; }
-.navbar .logo { font-size:1.6rem; font-weight:800; color:var(--orange); letter-spacing:-0.5px; }
-.navbar .logo span { color:var(--gray-dark); }
-.navbar ul { display:flex; gap:30px; }
-.navbar ul a { font-weight:600; font-size:0.95rem; color:var(--gray-dark); padding:8px 0; position:relative; transition:var(--transition); }
-.navbar ul a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:3px; background:var(--orange); border-radius:2px; transition:width .3s ease; }
-.navbar ul a:hover { color:var(--orange); }
-.navbar ul a:hover::after { width:100%; }
+/* ---------- Navbar ---------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--white);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+}
+.navbar .logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--orange);
+    letter-spacing: -0.5px;
+}
+.navbar .logo span { color: var(--gray-dark); }
+.navbar ul {
+    display: flex;
+    gap: 30px;
+}
+.navbar ul a {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--gray-dark);
+    padding: 8px 0;
+    position: relative;
+    transition: var(--transition);
+}
+.navbar ul a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+.navbar ul a:hover { color: var(--orange); }
+.navbar ul a:hover::after { width: 100%; }
 
-/* Footer */
-footer { background: var(--gray-dark); color: rgba(255,255,255,0.7); padding:48px 40px 24px; }
-.footer-grid { max-width:1200px; margin:auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:32px; }
-.footer-col h4 { color:var(--white); font-size:1rem; margin-bottom:16px; }
-.footer-bottom { text-align:center; border-top:1px solid rgba(255,255,255,0.1); padding-top:20px; font-size:0.82rem; }
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+.btn-white {
+    background: var(--white);
+    color: var(--orange);
+}
+.btn-white:hover {
+    background: transparent;
+    border-color: var(--white);
+    color: var(--white);
+}
+.btn-outline {
+    background: transparent;
+    border-color: var(--white);
+    color: var(--white);
+}
+.btn-outline:hover {
+    background: var(--white);
+    color: var(--orange);
+}
+.btn-orange {
+    background: var(--orange);
+    color: var(--white);
+}
+.btn-orange:hover {
+    background: var(--orange-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(211,84,0,0.3);
+}
+
+/* ---------- Section ---------- */
+.section {
+    padding: 80px 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.section-title h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--gray-dark);
+    margin-bottom: 10px;
+}
+.section-title .underline {
+    width: 60px; height: 4px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin: 0 auto 16px;
+}
+.section-title p {
+    color: var(--gray);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: auto;
+}
+
+/* ---------- Shared Grid ---------- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    background: var(--gray-dark);
+    color: rgba(255,255,255,0.7);
+    padding: 48px 40px 24px;
+}
+.footer-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 32px;
+}
+.footer-col h4 {
+    color: var(--white);
+    font-size: 1rem;
+    margin-bottom: 16px;
+}
+.footer-col p { font-size:0.88rem; line-height:1.8; }
+.footer-col ul li { margin-bottom:8px; }
+.footer-col ul a {
+    font-size: 0.88rem;
+    transition: color 0.3s;
+}
+.footer-col ul a:hover { color: var(--orange-light); }
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    font-size: 0.82rem;
+}
+
+/* ---------- Base Responsive ---------- */
+@media (max-width: 768px) {
+    .navbar { padding:0 20px; }
+    .navbar ul { gap:16px; }
+    .footer-grid { grid-template-columns:1fr 1fr; }
+    .section { padding:50px 20px; }
+}
+@media (max-width: 480px) {
+    .navbar ul { gap:10px; font-size:0.85rem; }
+    .footer-grid { grid-template-columns:1fr; }
+}

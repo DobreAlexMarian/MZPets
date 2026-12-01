@@ -1,2 +1,193 @@
-/* Home page specific styles – currently using base.css globals */
-/* Add any home‑page overrides here */
+/* ============================================================
+   MZPets – Home Page Styles
+   ============================================================ */
+
+/* ---------- Hero ---------- */
+.hero {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-light) 100%);
+    color: var(--white);
+    padding: 120px 40px 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -20%;
+    width: 600px; height: 600px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+}
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40%; left: -10%;
+    width: 500px; height: 500px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+.hero h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+}
+.hero p {
+    font-size: 1.25rem;
+    opacity: 0.95;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 1;
+}
+.hero .cta-group {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ---------- Stats ---------- */
+.stats-bar {
+    background: var(--white);
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 40px 20px;
+    margin: -50px auto 0;
+    max-width: 1000px;
+    position: relative;
+    z-index: 2;
+}
+.stat { text-align:center; }
+.stat h3 { font-size:2rem; color:var(--orange); font-weight:800; }
+.stat p { color:var(--gray); font-size:0.9rem; margin-top:4px; }
+
+/* ---------- Pet Cards ---------- */
+.card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: var(--transition);
+}
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+}
+.card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.card-body { padding: 24px; }
+.card-body h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--gray-dark);
+}
+.card-body p { color: var(--gray); font-size: 0.92rem; }
+.card-body .tag {
+    display: inline-block;
+    background: var(--orange-pale);
+    color: var(--orange);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-top: 12px;
+}
+
+/* ---------- Service Preview Cards ---------- */
+.service-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 36px 28px;
+    text-align: center;
+    transition: var(--transition);
+}
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+}
+.service-icon {
+    width: 64px; height: 64px;
+    background: var(--orange-pale);
+    color: var(--orange);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.6rem;
+}
+.service-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--gray-dark);
+}
+.service-card p { color: var(--gray); font-size: 0.9rem; }
+
+/* ---------- Testimonials ---------- */
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+}
+.testimonial {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px;
+    position: relative;
+}
+.testimonial::before {
+    content: '\201C';
+    font-size: 4rem;
+    color: var(--orange-pale);
+    position: absolute;
+    top: 10px; left: 20px;
+    line-height: 1;
+}
+.testimonial p {
+    color: var(--gray-dark);
+    font-style: italic;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+}
+.testimonial .author {
+    font-weight: 700;
+    color: var(--orange);
+    font-size: 0.9rem;
+}
+
+/* ---------- CTA Banner ---------- */
+.cta-banner {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-light) 100%);
+    color: var(--white);
+    text-align: center;
+    padding: 60px 40px;
+    border-radius: var(--radius);
+    margin: 0 auto 60px;
+    max-width: 1120px;
+}
+.cta-banner h2 { font-size:2rem; font-weight:800; margin-bottom:12px; }
+.cta-banner p { opacity:0.9; margin-bottom:24px; font-size:1.05rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .hero { padding:80px 20px 60px; }
+    .hero h1 { font-size:2.2rem; }
+    .stats-bar { grid-template-columns:repeat(2,1fr); gap:20px; }
+}
+@media (max-width: 480px) {
+    .stats-bar { grid-template-columns:1fr; }
+}
