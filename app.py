@@ -1,5 +1,5 @@
 # app.py
-"""Flask MVC demo for MZPets – controller / entry‑point."""
+# fix
 
 from flask import Flask, render_template, request, redirect, url_for
 from models import Pet, Service, Testimonial, TeamMember
