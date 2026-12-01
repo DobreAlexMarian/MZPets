@@ -1,0 +1,16 @@
+/* ============================================================
+   MZPets – Thank You Page Styles
+   ============================================================ */
+
+.service-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--orange-pale);
+    color: var(--orange);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 2rem;
+}
